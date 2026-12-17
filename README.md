@@ -100,7 +100,7 @@ The illustrated generation pipeline includes:
 - **PuLID:** Identity-related character conditioning.
 - **LoRA:** Model adaptation technique used in the generation workflow.
 
-The architecture also identifies **ngrok** and **JSON WebSocket** for communication between the backend and remote GPU environment.
+For the Google Colab deployment, ngrok exposes the FastAPI backend to the frontend. The FastAPI backend communicates with ComfyUI through its HTTP API to submit generation workflows and retrieve generated images.
 
 ---
 
@@ -123,7 +123,7 @@ The architecture also identifies **ngrok** and **JSON WebSocket** for communicat
 | Identity Conditioning | PuLID, IP-Adapter |
 | Model Adaptation | LoRA |
 | GPU Environment | Google Colab |
-| Remote Communication | ngrok, HTTP / WebSocket |
+| Remote Communication | ngrok, HTTP API |
 
 ## 5. System Outputs
 
