@@ -48,15 +48,17 @@ The overall architecture connects the frontend, backend, and remote AI generatio
 
 ```mermaid
 flowchart TD
-    A["Creator"] -->|Interacts| B["Next.js / React - Studio Canvas and Character Manager"]
-
-    B -->|HTTP POST / Static File| C["FastAPI Backend - Router and SQLite DB"]
-
-    C <-->|ngrok + JSON WebSocket| D["Google Colab GPU - ComfyUI Orchestrator"]
-
-    D -->|Inference| E["FLUX.1 + PuLID + LoRA"]
-
-    E -->|Generated Image| F["System Output"]
+    A["Creator"] --> B["Next.js / React Frontend"]
+    B -->|"HTTP API Requests / Static Files (ngrok when hosted on Colab)"| C["FastAPI Backend"]
+    
+    C <--> D["SQLite Database"]
+    
+    C -->|"ComfyUI HTTP API"| E["ComfyUI on Google Colab GPU"]
+    
+    E --> F["FLUX.1 + PuLID + IP-Adapter + LoRA"]
+    F --> G["AI-Generated Comic Images"]
+    G --> C
+    C --> B
 ```
 
 ### 3.1 Frontend Layer
@@ -108,18 +110,20 @@ The architecture also identifies **ngrok** and **JSON WebSocket** for communicat
 |---|---|
 | Frontend Framework | Next.js |
 | Frontend Library | React |
+| Programming Language | TypeScript |
+| State Management | Zustand |
 | Interactive Canvas | Konva.js |
-| Backend Framework | FastAPI |
 | Backend Language | Python |
+| Backend Framework | FastAPI |
+| API Validation | Pydantic |
 | Database | SQLite |
+| Database ORM | SQLAlchemy |
 | AI Workflow Orchestration | ComfyUI |
 | Generative Model | FLUX.1 |
 | Identity Conditioning | PuLID, IP-Adapter |
 | Model Adaptation | LoRA |
 | GPU Environment | Google Colab |
-| Communication | ngrok, JSON WebSocket |
-
----
+| Remote Communication | ngrok, HTTP / WebSocket |
 
 ## 5. System Outputs
 
