@@ -6,6 +6,9 @@ AI Comic Studio is a collaborative Software Engineering Capstone Project develop
 The project presents a multi-character generative AI pipeline for visual storytelling. It combines generative image models with an interactive comic creation workspace to support character identity consistency and multi-character scene generation.
 
 ---
+## Final Project Poster
+
+![AI Comic Studio - Final Academic Poster](poster-1.jpg)
 
 ## 1. Problem Definition
 
