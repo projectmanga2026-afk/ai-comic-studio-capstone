@@ -69,7 +69,6 @@ flowchart TD
     M --> B
 ```
 
-
 ### 3.1 Frontend Layer
 
 **Technologies:** Next.js, React, Konva.js
