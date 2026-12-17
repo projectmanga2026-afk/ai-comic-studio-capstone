@@ -48,25 +48,15 @@ The overall architecture connects the frontend, backend, and remote AI generatio
 
 ```mermaid
 flowchart TD
-    A[Creator] --> B[Next.js / React Frontend]
+    A["Creator"] -->|Interacts| B["Next.js / React - Studio Canvas and Character Manager"]
 
-    B --> C[Studio Canvas]
-    B --> D[Character Manager]
+    B -->|HTTP POST / Static File| C["FastAPI Backend - Router and SQLite DB"]
 
-    C --> E[HTTP POST / Static File]
-    D --> E
+    C <-->|ngrok + JSON WebSocket| D["Google Colab GPU - ComfyUI Orchestrator"]
 
-    E --> F[FastAPI Backend]
-    F --> G[API Router]
-    G --> H[SQLite Database]
+    D -->|Inference| E["FLUX.1 + PuLID + LoRA"]
 
-    F <--> I[ngrok + JSON WebSocket]
-    I <--> J[Google Colab GPU]
-
-    J --> K[ComfyUI Orchestrator]
-    K --> L[FLUX.1 + PuLID + LoRA]
-    L --> M[AI-Generated Image]
-    M --> B
+    E -->|Generated Image| F["System Output"]
 ```
 
 ### 3.1 Frontend Layer
